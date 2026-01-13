@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Register Buttons - PINTAR-BEASISWA</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .step-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+        .step-navigation .btn {
+            flex: 1;
+            max-width: 200px;
+            min-width: 120px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn-primary {
+            background-color: #73ABBC;
+            color: white;
+        }
+        .btn-secondary {
+            background-color: #E2DDB7;
+            color: #333;
+        }
+        @media (max-width: 768px) {
+            .step-navigation {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .step-navigation .btn {
+                width: 100%;
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Test Button Layout</h1>
+        <p>Testing the step navigation buttons sizing and layout.</p>
+
+        <div class="step-navigation">
+            <button type="button" class="btn btn-secondary">Sebelumnya</button>
+            <button type="button" class="btn btn-primary">Berikutnya</button>
+        </div>
+
+        <h2>Responsive Test</h2>
+        <p>Resize your browser window to test mobile responsiveness.</p>
+    </div>
+</body>
+</html>

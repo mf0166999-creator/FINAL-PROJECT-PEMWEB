@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Beasiswa Data</title>
+</head>
+<body>
+    <h1>Test Beasiswa Data - ID 5</h1>
+    <div id="output"></div>
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const output = document.getElementById('output');
+
+            // Clear localStorage to force reload from main.js
+            localStorage.removeItem('beasiswaData');
+
+            setTimeout(() => {
+                const data = window.getBeasiswaData ? window.getBeasiswaData() : [];
+                const scholarship = data.find(s => s.id == 5);
+
+                if (scholarship) {
+                    output.innerHTML = `
+                        <h2>${scholarship.judul}</h2>
+                        <p><strong>Deskripsi:</strong> ${scholarship.deskripsi}</p>
+                        <p><strong>Persyaratan:</strong></p>
+                        <pre>${JSON.stringify(scholarship.persyaratan, null, 2)}</pre>
+                        <p><strong>Manfaat:</strong></p>
+                        <pre>${JSON.stringify(scholarship.manfaat, null, 2)}</pre>
+                        <p><strong>Proses Seleksi:</strong></p>
+                        <pre>${JSON.stringify(scholarship.prosesSeleksi, null, 2)}</pre>
+                        <p><strong>Informasi Tambahan:</strong> ${scholarship.informasiTambahan}</p>
+                    `;
+                } else {
+                    output.innerHTML = '<p>Beasiswa dengan ID 5 tidak ditemukan</p>';
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>

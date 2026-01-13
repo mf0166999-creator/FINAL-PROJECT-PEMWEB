@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cari Beasiswa - PINTAR-BEASISWA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .search-hero {
+            background: linear-gradient(135deg, #73ABBC 0%, #77AFC0 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .search-box {
+            background: white;
+            border-radius: 50px;
+            padding: 0.5rem;
+            display: flex;
+            margin-top: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .search-input {
+            flex: 1;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 50px 0 0 50px;
+        }
+        
+        .search-input:focus {
+            outline: none;
+        }
+        
+        .search-button {
+            background: #F5D68B;
+            border: none;
+            padding: 0 2rem;
+            border-radius: 0 50px 50px 0;
+            cursor: pointer;
+            color: #333;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        
+        .search-button:hover {
+            background: #E2DDB7;
+        }
+        
+        .filters-section {
+            padding: 2rem 0;
+            background: white;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .filters-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .filter-select {
+            padding: 0.5rem 1rem;
+            border: 2px solid #E2DDB7;
+            border-radius: 10px;
+            background: white;
+            color: #333;
+        }
+        
+        .results-section {
+            padding: 3rem 0;
+        }
+        
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .results-count {
+            color: #666;
+        }
+        
+        .sort-select {
+            padding: 0.5rem 1rem;
+            border: 2px solid #73ABBC;
+            border-radius: 10px;
+            background: white;
+            color: #333;
+        }
+        
+        .scholarships-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .scholarship-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .scholarship-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .card-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #F5D68B 0%, #E2DDB7 100%);
+        }
+        
+        .card-header h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-institution {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .scholarship-description-card {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #73ABBC;
+        }
+        
+        .scholarship-description-card p {
+            color: #555;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-clamp: 3;
+            box-orient: vertical;
+        }
+        
+        .scholarship-details {
+            margin-bottom: 1.5rem;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+        
+        .detail-item i {
+            color: #73ABBC;
+            width: 20px;
+        }
+        
+        .match-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .match-high {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .match-medium {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .match-low {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .deadline-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.3rem 0.8rem;
+            background-color: #f8d7da;
+            color: #721c24;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .card-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+        }
+        
+        .page-link {
+            padding: 0.5rem 1rem;
+            border: 2px solid #E2DDB7;
+            background: white;
+            color: #333;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .page-link:hover {
+            background: #E2DDB7;
+        }
+        
+        .page-link.active {
+            background: #73ABBC;
+            color: white;
+            border-color: #73ABBC;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+        
+        .no-results i {
+            font-size: 3rem;
+            color: #E2DDB7;
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .scholarships-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .results-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .search-box {
+                flex-direction: column;
+                border-radius: 20px;
+            }
+            
+            .search-input {
+                border-radius: 20px 20px 0 0;
+            }
+            
+            .search-button {
+                border-radius: 0 0 20px 20px;
+                padding: 1rem;
+            }
+            
+            .filters-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <nav class="navbar container">
+            <div class="logo-container">
+                <img src="LOGO NEXTRE.png" alt="Logo PINTAR-BEASISWA" class="logo">
+                <a href="index.html" style="text-decoration: none;">
+                    <div class="logo-text">PINTAR-BEASISWA</div>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="home.html">Tentang Kami</a></li>
+                <li><a href="search.html" class="active">Cari Beasiswa</a></li>
+                <li><a href="login.html" class="btn btn-secondary">Masuk</a></li>
+                <li><a href="register.html" class="btn btn-primary">Daftar Gratis</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="search-hero">
+            <div class="container search-container">
+                <h1>Temukan Beasiswa Impian Anda</h1>
+                <p>Cari dari ratusan beasiswa yang tersedia dengan filter cerdas</p>
+                
+                <div class="search-box">
+                    <input type="text" 
+                           class="search-input" 
+                           placeholder="Cari beasiswa berdasarkan nama, institusi, atau kata kunci..."
+                           id="searchKeyword">
+                    <button class="search-button" onclick="performSearch()">
+                        <i class="fas fa-search"></i> Cari
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="filters-section">
+            <div class="container">
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <label for="educationLevel">Jenjang:</label>
+                        <select id="educationLevel" class="filter-select" onchange="filterScholarships()">
+                            <option value="">Semua</option>
+                            <option value="sma">SMA</option>
+                            <option value="d3">D3</option>
+                            <option value="s1">S1/D4</option>
+                            <option value="s2">S2</option>
+                            <option value="s3">S3</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="category">Kategori:</label>
+                        <select id="category" class="filter-select" onchange="filterScholarships()">
+                            <option value="">Semua</option>
+                            <option value="akademik">Akademik</option>
+                            <option value="non-akademik">Non-Akademik</option>
+                            <option value="penuh">Beasiswa Penuh</option>
+                            <option value="parsial">Beasiswa Parsial</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="deadline">Batas Waktu:</label>
+                        <select id="deadline" class="filter-select" onchange="filterScholarships()">
+                            <option value="">Semua</option>
+                            <option value="7">≤ 7 hari</option>
+                            <option value="30">≤ 30 hari</option>
+                            <option value="90">≤ 3 bulan</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="location">Lokasi:</label>
+                        <select id="location" class="filter-select" onchange="filterScholarships()">
+                            <option value="">Semua</option>
+                            <option value="3t">Daerah 3T</option>
+                            <option value="non-3t">Non-3T</option>
+                            <option value="internasional">Internasional</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="match">Kecocokan:</label>
+                        <select id="match" class="filter-select" onchange="filterScholarships()">
+                            <option value="">Semua</option>
+                            <option value="high">Tinggi (≥80%)</option>
+                            <option value="medium">Sedang (50-79%)</option>
+                            <option value="low">Rendah (<50%)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-section">
+            <div class="container">
+                <div class="results-header">
+                    <div>
+                        <h2>Beasiswa Tersedia</h2>
+                        <p class="results-count" id="resultsCount">Menampilkan 12 dari 245 beasiswa</p>
+                    </div>
+                    
+                    <div>
+                        <label for="sortBy">Urutkan:</label>
+                        <select id="sortBy" class="sort-select" onchange="sortScholarships()">
+                            <option value="match">Kecocokan Tertinggi</option>
+                            <option value="deadline">Batas Waktu Terdekat</option>
+                            <option value="amount">Jumlah Terbesar</option>
+                            <option value="name">Nama A-Z</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="scholarships-grid" id="scholarshipsContainer">
+                    <!-- Scholarship cards will be loaded here -->
+                </div>
+                
+                <div class="no-results" id="noResults" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <h3>Beasiswa tidak ditemukan</h3>
+                    <p>Coba gunakan kata kunci lain atau sesuaikan filter pencarian Anda</p>
+                </div>
+                
+                <div class="pagination" id="pagination">
+                    <!-- Pagination will be generated here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <img src="LOGO NEXTRE.png" alt="Logo PINTAR-BEASISWA" class="logo">
+                <p>©PINTAR Beasiswa<a href="https://itpln.ac.id/" target="_blank">IT-PLN</a>.</p>
+            </div>
+            <ul class="footer-links">
+                <li><a href="home.html">Tentang Kami</a></li>
+                <li><a href="about.html">Kebijakan Privasi</a></li>
+                <li><a href="contact.html">Kontak</a></li>
+            </ul>
+        </div>
+    </footer>
+    <script src="main.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // Load scholarships from the shared localStorage DB (main.js helpers)
+        let currentPage = 1;
+        const itemsPerPage = 6;
+        let scholarshipsData = [];
+        let filteredScholarships = [];
+
+        function loadScholarshipsFromStorage() {
+            // Ensure data is initialized - check if we need to update
+            const storedData = localStorage.getItem('beasiswaData');
+            let needsInit = true;
+            
+            if (storedData) {
+                try {
+                    const parsed = JSON.parse(storedData);
+                    // Check if we have the correct number of scholarships (15 total now) and if the latest scholarship exists
+                    needsInit = parsed.length < 15 || !parsed.find(s => s.id === 15);
+                } catch (e) {
+                    needsInit = true;
+                }
+            }
+            
+            if (needsInit) {
+            console.log('Initializing/updating beasiswaData in search');
+                const beasiswa = [
+                    {
+                        id: 1,
+                        judul: "Beasiswa KIP Kuliah",
+                        deadline: "2026-04-01",
+                        deskripsi: "Beasiswa untuk mahasiswa berprestasi dari keluarga kurang mampu",
+                        sumber: "Kemendikbud RI",
+                        link: "https://www.instagram.com/kemdikbud.ri",
+                        jenjang: "S1",
+                        tipe: "Fully Funded",
+                        negara: "Indonesia"
+                    },
+                    {
+                        id: 2,
+                        judul: "Beasiswa Bank Indonesia",
+                        deadline: "2026-05-15",
+                        deskripsi: "Program beasiswa nasional untuk bidang ekonomi dan perbankan",
+                        sumber: "Bank Indonesia",
+                        link: "https://www.bi.go.id",
+                        jenjang: "S1",
+                        tipe: "Fully Funded",
+                        negara: "Indonesia"
+                    },
+                    {
+                        id: 3,
+                        judul: "Beasiswa LPDP",
+                        deadline: "2026-03-20",
+                        deskripsi: "Beasiswa unggulan untuk studi magister dan doktor dalam negeri",
+                        sumber: "LPDP Kemenkeu",
+                        link: "https://lpdp.kemenkeu.go.id",
+                        jenjang: "S2/S3",
+                        tipe: "Fully Funded",
+                        negara: "Indonesia"
+                    },
+                    {
+                        id: 4,
+                        judul: "Beasiswa Sinarmas - ITSB Indonesia",
+                        deadline: "2026-03-31",
+                        deskripsi: "Program beasiswa unggulan dari Sinarmas yang bekerja sama dengan Institut Teknologi Sepuluh Nopember (ITS) untuk mahasiswa berprestasi di bidang teknologi. Program ini fokus pada pengembangan talenta digital Indonesia dengan kurikulum yang mengintegrasikan teknologi terkini dan pengalaman praktis industri.",
+                        sumber: "Sinarmas",
+                        link: "https://sinarmas.com",
+                        jenjang: "SMA/D3/Gap",
+                        tipe: "Partially Funded",
+                        negara: "Indonesia"
+                    },
+                    {
+                        id: 5,
+                        judul: "Beasiswa Sarjana & Relawan Zakat - Rumah ZIS UGM (Angkatan 36)",
+                        deadline: "2026-02-05",
+                        deskripsi: "Program beasiswa komprehensif yang dikembangkan oleh Rumah Zakat bekerja sama dengan Universitas Gadjah Mada (UGM) untuk mahasiswa berprestasi. Program ini tidak hanya memberikan bantuan finansial, tetapi juga pengembangan karakter melalui program relawan zakat yang terintegrasi dengan kurikulum akademik.",
+                        sumber: "Rumah ZIS UGM",
+                        link: "https://zis.ugm.ac.id",
+                        jenjang: "S1",
+                        tipe: "Fully Funded",
+                        negara: "Indonesia"
+                    },
+                    {
+                        id: 6,
+                        judul: "MPIA Summer Internship 2026",
+                        deadline: "2026-01-15",
+                        deskripsi: "Program magang musim panas internasional yang diselenggarakan oleh Munich International Summer Academy (MPIA) di Jerman. Program ini memberikan kesempatan kepada mahasiswa internasional untuk mengalami kehidupan akademik dan profesional di Jerman, dengan fokus pada pengembangan keterampilan internasional dan networking global.",
+                        sumber: "MPIA",
+                        link: "https://mpia.org",
+                        jenjang: "S1",
+                        tipe: "Internship",
+                        negara: "Jerman"
+                    },
+                    {
+                        id: 7,
+                        judul: "Beasiswa NUS Science & Technology",
+                        deadline: "2026-02-23",
+                        deskripsi: "Program beasiswa unggulan dari National University of Singapore (NUS) untuk mahasiswa internasional yang ingin mengejar gelar sarjana di bidang sains dan teknologi. NUS merupakan universitas terkemuka di Asia dengan ranking global yang tinggi, menawarkan pendidikan berkualitas dunia dengan fasilitas riset canggih.",
+                        sumber: "NUS Singapore",
+                        link: "https://nus.edu.sg",
+                        jenjang: "S1",
+                        tipe: "Fully Funded",
+                        negara: "Singapura"
+                    },
+                    {
+                        id: 8,
+                        judul: "Beasiswa Fellowship Dokter Spesialis",
+                        deadline: "2026-01-12",
+                        deskripsi: "Program fellowship unggulan dari Kementerian Kesehatan RI untuk dokter spesialis Indonesia yang ingin mengembangkan keahlian di bidang spesialisasi medis. Program ini bertujuan untuk meningkatkan kualitas tenaga kesehatan spesialis di Indonesia melalui pendidikan lanjutan dan pengembangan profesional.",
+                        sumber: "Kemenkes RI",
+                        link: "https://kemenkes.go.id",
+                        jenjang: "Profesi",
+                        tipe: "Fully Funded",
+                        negara: "Indonesia"
+                    },
+                    {
+                        id: 9,
+                        judul: "CTARSA Youth Greenovation 2026",
+                        deadline: "2026-01-17",
+                        deskripsi: "Program inovasi hijau untuk pemuda Indonesia yang memberikan beasiswa kepada siswa/i berprestasi SMA atau sederajat yang menciptakan inovasi pengolahan limbah menjadi produk bernilai manfaat, sekaligus membuka kesempatan untuk mengasah kreativitas melalui kompetisi karya inovatif yang berdampak positif bagi masyarakat.",
+                        sumber: "CTARSA Foundation & KANIK",
+                        link: "https://ctarsa.org",
+                        jenjang: "SMA",
+                        tipe: "Fully Funded",
+                        negara: "Indonesia",
+                        persyaratan: {
+                            akademik: [
+                                "Siswa/i SMA/SMK/MA sederajat dari seluruh Indonesia",
+                                "Satu tim terdiri maksimal 5 orang siswa dan 1 guru pendamping",
+                                "Setiap tim hanya diperbolehkan mengirimkan 1 karya",
+                                "Setiap sekolah dapat mengirimkan lebih dari 1 tim",
+                                "Peserta tidak diperkenankan tergabung dalam dua tim sekaligus"
+                            ],
+                            dokumen: [
+                                "Video presentasi karya inovasi",
+                                "Proposal karya inovasi (untuk semifinal)",
+                                "Link video di Instagram (tag @ctarsafoundation dan @kanik.official)"
+                            ],
+                            lainnya: [
+                                "Ide/karya yang diajukan harus orisinal dan belum pernah diikutkan dalam perlombaan lain",
+                                "Tim yang masuk 10 Besar wajib mengirimkan 1 leadernya ke Babak Final (ITB Bandung)",
+                                "Akun Instagram tidak di-private selama tahap seleksi"
+                            ]
+                        },
+                        manfaat: [
+                            "Beasiswa puluhan juta rupiah",
+                            "Pengembangan kreativitas dan inovasi",
+                            "Pengalaman kompetisi nasional",
+                            "Networking dengan pemuda inovatif Indonesia",
+                            "Sertifikat dan penghargaan"
+                        ],
+                        prosesSeleksi: [
+                            "Seleksi 1: Pendaftaran & Submit Link Video (24 November 2025 – 17 Januari 2026)",
+                            "Pengumuman 20 Besar: 18 Januari 2026",
+                            "Seleksi 2: Semi Final - Presentasi Online Proposal (22 Januari 2026)",
+                            "Seleksi 3: Final - Presentasi Offline di ITB Bandung (28–29 Januari 2026)"
+                        ],
+                        informasiTambahan: "CTARSA Foundation bersama KANIK memberikan kesempatan kepada siswa berprestasi untuk berkontribusi dalam inovasi pengolahan limbah dan berkompetisi dalam ajang nasional."
+                    },
+                    {
+                        id: 10,
+                        judul: "Beasiswa Atlet Berprestasi Kota Tangerang",
+                        deadline: "2026-01-09",
+                        deskripsi: "Program beasiswa khusus untuk atlet berprestasi di Kota Tangerang yang bertujuan untuk mendukung pengembangan bakat olahraga dan pendidikan atlet muda Kota Tangerang. Program ini memberikan dukungan finansial untuk melanjutkan pendidikan sambil tetap berkembang di bidang olahraga.",
+                        sumber: "Pemkot Tangerang",
+                        link: "https://tangerangkota.go.id",
+                        jenjang: "SMA/Gap",
+                        tipe: "Fully Funded",
+                        negara: "Indonesia",
+                        persyaratan: {
+                            akademik: [
+                                "Siswa SMA/SMK/MA di Kota Tangerang",
+                                "Berprestasi di bidang olahraga (minimal tingkat kota/provinsi)",
+                                "Aktif mengikuti kegiatan olahraga sekolah/kota",
+                                "Memiliki rekomendasi dari pelatih atau pengurus cabang olahraga"
+                            ],
+                            dokumen: [
+                                "Fotocopy rapor semester terakhir",
+                                "Fotocopy ijazah/SKL (jika ada)",
+                                "Sertifikat/piagam prestasi olahraga",
+                                "Surat rekomendasi dari pelatih/pengurus cabang olahraga",
+                                "Fotocopy KTP/Kartu Keluarga",
+                                "Pas foto berwarna terbaru"
+                            ],
+                            lainnya: [
+                                "Usia maksimal 21 tahun",
+                                "Tidak menerima beasiswa lain secara bersamaan",
+                                "Bersedia mengikuti program pembinaan atlet Kota Tangerang",
+                                "Memiliki komitmen untuk terus berkembang di bidang olahraga"
+                            ]
+                        },
+                        manfaat: [
+                            "Biaya pendidikan penuh selama 1 tahun",
+                            "Tunjangan bulanan untuk kebutuhan sehari-hari",
+                            "Dukungan program latihan dan kompetisi",
+                            "Akses ke fasilitas olahraga Kota Tangerang",
+                            "Program pengembangan karir atlet",
+                            "Sertifikat penghargaan dari Pemerintah Kota Tangerang"
+                        ],
+                        prosesSeleksi: [
+                            "Pendaftaran online melalui form resmi",
+                            "Seleksi administrasi dan verifikasi dokumen",
+                            "Seleksi olahraga (tes kemampuan dan performa)",
+                            "Wawancara dan penilaian komitmen",
+                            "Pengumuman hasil seleksi"
+                        ],
+                        informasiTambahan: "Beasiswa Atlet Berprestasi Kota Tangerang merupakan program unggulan Pemerintah Kota Tangerang untuk mendukung atlet muda yang memiliki potensi di bidang olahraga sekaligus mengejar pendidikan yang lebih baik."
+                    },
+                    {
+                        id: 11,
+                        judul: "Beasiswa SMA Pradita Dirgantara 2026",
+                        deadline: "2026-01-18",
+                        deskripsi: "SMA Pradita Dirgantara merupakan sekolah terbaik di Indonesia dengan kurikulum International Baccalaureate (IB), peluang besar beasiswa kuliah luar negeri, dan berkumpul dengan talenta terbaik dari seluruh Nusantara. Program beasiswa ini memberikan kesempatan pendidikan berkualitas tinggi dengan fasilitas lengkap dan pembinaan holistik.",
+                        sumber: "SMA Pradita Dirgantara",
+                        link: "https://praditadirgantara.sch.id",
+                        jenjang: "SMA",
+                        tipe: "Fully Funded",
+                        negara: "Indonesia",
+                        persyaratan: {
+                            akademik: [
+                                "Warga Negara Indonesia (WNI), laki-laki dan perempuan",
+                                "Lulus SMP/sederajat tahun pelajaran 2025/2026",
+                                "Tidak pernah tinggal kelas selama di SMP/sederajat",
+                                "Nilai rata-rata rapor semester I-V minimal 90 untuk Bahasa Inggris, Matematika, dan IPA",
+                                "IQ ≥ 115 (tes psikologi DISPSIAU)",
+                                "Berkelakuan baik (surat keterangan dari kepala sekolah asal)"
+                            ],
+                            dokumen: [
+                                "Fotocopy rapor semester I-V",
+                                "Surat keterangan berkelakuan baik dari kepala sekolah",
+                                "Sertifikat hasil tes IQ DISPSIAU",
+                                "Form persetujuan orang tua/wali bermaterai",
+                                "Fotocopy KTP/Kartu Keluarga",
+                                "Pas foto berwarna terbaru",
+                                "Sertifikat prestasi (jika ada, untuk jalur prestasi)"
+                            ],
+                            lainnya: [
+                                "Persetujuan tertulis dari orang tua/wali untuk mengikuti seluruh proses seleksi",
+                                "Bersedia mengikuti seleksi daerah dan seleksi pusat",
+                                "Untuk jalur beasiswa: dari keluarga pra sejahtera, daerah 3T/afirmasi, atau memiliki prestasi OSN/PDC",
+                                "Komitmen mengikuti kurikulum IB dan kegiatan sekolah secara penuh"
+                            ]
+                        },
+                        manfaat: [
+                            "Biaya pendidikan penuh selama 3 tahun",
+                            "Kurikulum International Baccalaureate (IB) Diploma Programme",
+                            "Fasilitas lengkap (laboratorium, perpustakaan, lapangan olahraga, dll)",
+                            "Program pengembangan karakter dan kepemimpinan",
+                            "Peluang beasiswa kuliah luar negeri",
+                            "Networking dengan talenta terbaik Indonesia",
+                            "Program pembinaan akademik dan non-akademik intensif",
+                            "Sertifikat IB yang diakui dunia internasional"
+                        ],
+                        prosesSeleksi: [
+                            "Pendaftaran online melalui website resmi (1 Desember 2025 - 18 Januari 2026)",
+                            "Seleksi administrasi dan verifikasi dokumen",
+                            "Seleksi daerah (tes akademik dan psikologi)",
+                            "Seleksi pusat (wawancara dan tes lanjutan)",
+                            "Pengumuman hasil seleksi"
+                        ],
+                        informasiTambahan: "SMA Pradita Dirgantara adalah IB World School yang telah mencatatkan berbagai prestasi nasional dan internasional. Sekolah ini memiliki rekam jejak alumni yang sukses melanjutkan studi ke universitas top dunia dan berkontribusi untuk kemajuan bangsa."
+                    },
+                    {
+                        id: 12,
+                        judul: "Beasiswa Garuda",
+                        deadline: "2025-04-01",
+                        deskripsi: "Program beasiswa unggulan dari Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi (Kemendikbudristek) yang bertujuan untuk mendukung mahasiswa berprestasi untuk melanjutkan studi di perguruan tinggi terkemuka dalam negeri. Program ini memberikan kesempatan kepada mahasiswa untuk mengembangkan potensi akademik dan berkontribusi bagi kemajuan bangsa.",
+                        sumber: "Kemendikbudristek",
+                        link: "https://luarkampus.id/beasiswa/1619?year=2026",
+                        jenjang: "S1",
+                        tipe: "Fully Funded",
+                        negara: "Indonesia",
+                        persyaratan: {
+                            akademik: [
+                                "Mahasiswa aktif S1 di perguruan tinggi terakreditasi A",
+                                "IPK minimal 3.25 pada semester 4 atau setara",
+                                "Tidak sedang menerima beasiswa dari sumber lain",
+                                "Memiliki prestasi akademik atau non-akademik yang dibuktikan dengan sertifikat"
+                            ],
+                            dokumen: [
+                                "Fotokopi KTM yang masih berlaku",
+                                "Fotokopi KTP",
+                                "Transkrip nilai terakhir",
+                                "Sertifikat prestasi akademik/non-akademik",
+                                "Surat rekomendasi dari dosen pembimbing akademik",
+                                "Esai motivasi (500-1000 kata)",
+                                "CV akademik"
+                            ],
+                            lainnya: [
+                                "Usia maksimal 23 tahun",
+                                "Warga Negara Indonesia",
+                                "Bersedia mengikuti seluruh program pembinaan",
+                                "Komitmen untuk menyelesaikan studi tepat waktu"
+                            ]
+                        },
+                        manfaat: [
+                            "Biaya kuliah penuh per semester",
+                            "Tunjangan hidup bulanan",
+                            "Tunjangan buku dan alat tulis",
+                            "Program pengembangan kepemimpinan",
+                            "Pelatihan soft skills dan hard skills",
+                            "Networking dengan mahasiswa berprestasi lainnya",
+                            "Sertifikat penghargaan dari Kemendikbudristek"
+                        ],
+                        prosesSeleksi: [
+                            "Pendaftaran online melalui portal resmi",
+                            "Seleksi administrasi dan verifikasi dokumen",
+                            "Seleksi akademik (tes potensi akademik)",
+                            "Wawancara dan assessment center",
+                            "Pengumuman hasil seleksi"
+                        ],
+                        informasiTambahan: "Beasiswa Garuda adalah program unggulan Kemendikbudristek yang telah berjalan sejak beberapa tahun lalu. Program ini telah menghasilkan ribuan alumni yang berkontribusi di berbagai bidang strategis nasional. Peserta beasiswa mendapatkan pembinaan komprehensif untuk menjadi pemimpin masa depan bangsa."
+                    },
+                    {
+                        id: 13,
+                        judul: "Beasiswa U-Go Scholarship Program",
+                        deadline: "2026-06-06",
+                        deskripsi: "Program beasiswa unggulan dari INOTEK Foundation yang memberikan kesempatan kepada siswa SMA/SMK kelas 12 dan mahasiswi S1/D4 untuk berkembang melalui pendidikan berkualitas, pelatihan soft skills, dan kesempatan inkubasi bisnis. Program ini bertujuan untuk mencetak generasi muda yang mandiri, inovatif, dan berkontribusi bagi kemajuan bangsa.",
+                        sumber: "INOTEK Foundation",
+                        link: "https://luarkampus.id/beasiswa/1644?year=2026",
+                        jenjang: "SMA/D4/S1",
+                        tipe: "Fully Funded",
+                        negara: "Indonesia",
+                        persyaratan: {
+                            akademik: [
+                                "Siswa SMA/SMK kelas 12 (semua jurusan)",
+                                "Mahasiswi S1/D4 (maksimal semester 4) dari PTN/PTS terakreditasi",
+                                "Memiliki motivasi tinggi untuk berkembang",
+                                "Bersedia mengikuti seluruh program pembinaan"
+                            ],
+                            dokumen: [
+                                "Formulir pendaftaran dan foto 4x6",
+                                "Kartu pelajar/KTM dan rapor/IPK",
+                                "Slip gaji orang tua",
+                                "Surat pernyataan diri, izin orang tua, dan anti-narkoba",
+                                "Essay dengan 9 tema yang ditentukan",
+                                "Sertifikat lomba (opsional)",
+                                "Surat keterangan tidak menerima beasiswa lain (untuk mahasiswi)"
+                            ],
+                            lainnya: [
+                                "Warga Negara Indonesia",
+                                "Tidak sedang menerima beasiswa dari sumber lain",
+                                "Bersedia mengikuti program pelatihan dan inkubasi bisnis",
+                                "Komitmen untuk berkontribusi bagi kemajuan bangsa"
+                            ]
+                        },
+                        manfaat: [
+                            "Uang saku bulanan",
+                            "Bantuan dana pendidikan penuh",
+                            "Pelatihan soft skills intensif",
+                            "Kesempatan inkubasi bisnis",
+                            "Networking se-Indonesia",
+                            "Program pengembangan kepemimpinan",
+                            "Sertifikat penghargaan dari INOTEK Foundation"
+                        ],
+                        prosesSeleksi: [
+                            "Pendaftaran online melalui Google Forms",
+                            "Seleksi administrasi dan verifikasi dokumen",
+                            "Seleksi essay dan prestasi",
+                            "Wawancara dan assessment center",
+                            "Pengumuman hasil seleksi"
+                        ],
+                        informasiTambahan: "Beasiswa U-Go Scholarship Program adalah program unggulan INOTEK Foundation yang telah berjalan sejak beberapa tahun lalu. Program ini fokus pada pengembangan potensi generasi muda Indonesia melalui pendidikan, pelatihan, dan kesempatan berwirausaha. Peserta beasiswa mendapatkan pembinaan holistik untuk menjadi pemimpin masa depan yang mandiri dan inovatif."
+                    },
+                    {
+                        id: 14,
+                        judul: "Beasiswa Pendampingan S1 STEM",
+                        deadline: "2026-01-10",
+                        deskripsi: "Program beasiswa pendampingan dari LAKPESDAM PBNU yang memberikan bimbingan intensif kepada siswa SMA/SMK kelas XII yang memiliki minat di bidang STEM (Science, Technology, Engineering, Mathematics). Program ini bertujuan untuk mempersiapkan siswa unggul untuk melanjutkan studi S1 di bidang STEM dan berkontribusi bagi kemajuan bangsa.",
+                        sumber: "LAKPESDAM PBNU",
+                        link: "https://luarkampus.id/beasiswa/2278?year=2026",
+                        jenjang: "SMA",
+                        tipe: "Mentoring",
+                        negara: "Indonesia",
+                        persyaratan: {
+                            akademik: [
+                                "Siswa kelas XII MA/SMA/SMK atau sederajat",
+                                "Berasal dari keluarga besar NU",
+                                "Memiliki minat dan/atau prestasi di bidang sains dan STEM",
+                                "Bersedia mengikuti program pendampingan intensif"
+                            ],
+                            dokumen: [
+                                "Fotocopy rapor semester terakhir",
+                                "Surat keterangan siswa aktif",
+                                "Fotocopy kartu keluarga (untuk membuktikan keluarga NU)",
+                                "Sertifikat prestasi di bidang STEM (jika ada)",
+                                "Surat pernyataan minat di bidang STEM",
+                                "Fotocopy KTP/Kartu Keluarga"
+                            ],
+                            lainnya: [
+                                "Warga Negara Indonesia",
+                                "Memiliki komitmen untuk melanjutkan studi di bidang STEM",
+                                "Bersedia mengikuti kegiatan mentoring dan pembinaan",
+                                "Aktif dalam kegiatan sosial dan kemasyarakatan NU"
+                            ]
+                        },
+                        manfaat: [
+                            "Pendampingan akademik STEM intensif",
+                            "Mentoring dan pembinaan karakter",
+                            "Bimbingan arah karier bidang STEM",
+                            "Persiapan masuk perguruan tinggi negeri",
+                            "Jejaring mentor dan komunitas NU STEM",
+                            "Program pengembangan soft skills",
+                            "Akses ke sumber belajar STEM berkualitas"
+                        ],
+                        prosesSeleksi: [
+                            "Pendaftaran online melalui portal resmi",
+                            "Seleksi administrasi dan verifikasi dokumen",
+                            "Seleksi minat dan prestasi STEM",
+                            "Wawancara dan assessment",
+                            "Pengumuman hasil seleksi dan mulai program pendampingan"
+                        ],
+                        informasiTambahan: "Beasiswa Pendampingan S1 STEM adalah program unggulan LAKPESDAM PBNU yang fokus pada pengembangan talenta muda di bidang STEM. Program ini memberikan pendampingan holistik mulai dari persiapan akademik hingga pembinaan karakter, dengan tujuan mencetak generasi muda yang kompeten dan berkontribusi bagi kemajuan ilmu pengetahuan dan teknologi di Indonesia."
+                    },
+                    {
+                        id: 15,
+                        judul: "Beasiswa BCA PPTI Batch 2 Tahun Ajaran 2026",
+                        deadline: "2026-01-31",
+                        deskripsi: "Program beasiswa unggulan dari Bank Central Asia (BCA) yang memberikan kesempatan pendidikan tinggi kepada siswa SMA/SMK berprestasi di bidang teknologi informasi. Program PPTI (Professional IT Training) dirancang untuk mencetak talenta digital berkualitas yang siap berkontribusi di industri perbankan dan teknologi informasi.",
+                        sumber: "Bank Central Asia",
+                        link: "https://luarkampus.id/beasiswa/2278?year=2026",
+                        jenjang: "SMA",
+                        tipe: "Fully Funded",
+                        negara: "Indonesia",
+                        persyaratan: {
+                            akademik: [
+                                "Siswa SMA jurusan IPA atau SMK jurusan Teknologi Informatika/Ilmu Komputer",
+                                "Akan lulus pada tahun 2026 atau sedang duduk di kelas 12",
+                                "Nilai rata-rata rapor minimal 7.5",
+                                "Memiliki prestasi akademik yang baik",
+                                "Mampu berkomunikasi dalam bahasa Inggris (minimal membaca)"
+                            ],
+                            dokumen: [
+                                "Fotocopy rapor semester 1-5",
+                                "Fotocopy ijazah/SKL (jika sudah lulus)",
+                                "Sertifikat prestasi akademik (jika ada)",
+                                "Fotocopy KTP",
+                                "Pas foto terbaru",
+                                "Surat pernyataan kesanggupan mengikuti program"
+                            ],
+                            lainnya: [
+                                "Warga Negara Indonesia",
+                                "Usia maksimal 19 tahun pada saat pendaftaran",
+                                "Memiliki minat belajar tinggi di bidang IT",
+                                "Bersedia mengikuti seluruh rangkaian seleksi dan peraturan program",
+                                "Bersedia menandatangani kontrak kerja setelah lulus (opsional)"
+                            ]
+                        },
+                        manfaat: [
+                            "Bebas biaya pendidikan penuh",
+                            "Uang saku bulanan",
+                            "Laptop dan buku pelajaran",
+                            "Fasilitas dormitory dan makan siang",
+                            "Kesempatan magang di BCA",
+                            "Penawaran kerja di BCA setelah lulus",
+                            "Program pengembangan karir dan soft skills",
+                            "Networking dengan profesional IT BCA"
+                        ],
+                        prosesSeleksi: [
+                            "Pendaftaran online melalui portal karir BCA",
+                            "Seleksi administrasi dan verifikasi dokumen",
+                            "Tes akademik dan kemampuan IT",
+                            "Wawancara dan assessment center",
+                            "Pengumuman hasil seleksi"
+                        ],
+                        informasiTambahan: "Beasiswa BCA PPTI Batch 2 adalah program unggulan Bank Central Asia yang telah berjalan sejak beberapa tahun lalu. Program ini fokus pada pengembangan talenta digital Indonesia melalui pendidikan IT berkualitas tinggi, dengan tujuan mencetak profesional IT yang kompeten dan siap berkontribusi bagi kemajuan industri perbankan dan teknologi informasi di Indonesia."
+                    }
+                ];
+                localStorage.setItem('beasiswaData', JSON.stringify(beasiswa));
+            }
+
+            const raw = (typeof window.getBeasiswaData === 'function') ? window.getBeasiswaData() : [];
+            // Normalize items to the structure expected by the search page
+            scholarshipsData = raw.map((item, idx) => ({
+                // Keep original fields
+                ...item,
+                // Add normalized fields
+                title: item.judul || item.title || ('Beasiswa ' + (idx+1)),
+                institution: item.sumber || item.institution || '',
+                educationLevel: item.jenjang || item.educationLevel || item.level || 'S1',
+                category: item.tipe || item.category || 'Fully Funded',
+                deadline: item.deadline || item.tanggal || '',
+                location: item.negara || item.location || 'Indonesia',
+                amount: item.tipe || item.amount || 'Fully Funded',
+                match: item.match || 75,
+                description: item.deskripsi || item.description || ''
+            }));
+
+            // If no data from global function, try direct localStorage access
+            if (scholarshipsData.length === 0) {
+                const stored = localStorage.getItem('beasiswaData');
+                if (stored) {
+                    try {
+                        const rawFallback = JSON.parse(stored);
+                        scholarshipsData = rawFallback.map((item, idx) => ({
+                            // Keep original fields
+                            ...item,
+                            // Add normalized fields
+                            title: item.judul || item.title || ('Beasiswa ' + (idx+1)),
+                            institution: item.sumber || item.institution || '',
+                            educationLevel: item.jenjang || item.educationLevel || item.level || 'S1',
+                            category: item.tipe || item.category || 'Fully Funded',
+                            deadline: item.deadline || item.tanggal || '',
+                            location: item.negara || item.location || 'Indonesia',
+                            amount: item.tipe || item.amount || 'Fully Funded',
+                            match: item.match || 75,
+                            description: item.deskripsi || item.description || ''
+                        }));
+                    } catch (e) {
+                        console.error('Error parsing localStorage data in search:', e);
+                        scholarshipsData = [];
+                    }
+                }
+            }
+
+            filteredScholarships = [...scholarshipsData];
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadScholarshipsFromStorage();
+            renderScholarships();
+            setupSearch();
+
+            // React to updates (same-tab custom event or cross-tab storage)
+            if (typeof window.onBeasiswaUpdate === 'function') {
+                window.onBeasiswaUpdate(() => {
+                    loadScholarshipsFromStorage();
+                    renderScholarships();
+                });
+            } else {
+                window.addEventListener('storage', (e) => {
+                    if (e.key === 'beasiswaData') {
+                        loadScholarshipsFromStorage();
+                        renderScholarships();
+                    }
+                });
+            }
+        });
+
+        function setupSearch() {
+            const searchInput = document.getElementById('searchKeyword');
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+        }
+
+        function performSearch() {
+            const keyword = document.getElementById('searchKeyword').value.toLowerCase();
+            currentPage = 1;
+            
+            filteredScholarships = scholarshipsData.filter(scholarship => {
+                const searchText = scholarship.judul.toLowerCase() + 
+                                 scholarship.sumber.toLowerCase() + 
+                                 scholarship.deskripsi.toLowerCase();
+                return searchText.includes(keyword);
+            });
+            
+            filterScholarships();
+        }
+
+        function filterScholarships() {
+            const educationLevel = document.getElementById('educationLevel').value;
+            const category = document.getElementById('category').value;
+            const deadline = document.getElementById('deadline').value;
+            const location = document.getElementById('location').value;
+            const match = document.getElementById('match').value;
+            const keyword = document.getElementById('searchKeyword').value.toLowerCase();
+
+            filteredScholarships = scholarshipsData.filter(scholarship => {
+                let matches = true;
+                
+                // Filter by keyword
+                if (keyword) {
+                    const searchText = scholarship.judul.toLowerCase() + 
+                                     scholarship.sumber.toLowerCase() + 
+                                     scholarship.deskripsi.toLowerCase();
+                    if (!searchText.includes(keyword)) matches = false;
+                }
+                
+                // Filter by education level
+                if (educationLevel && scholarship.jenjang !== educationLevel) {
+                    matches = false;
+                }
+                
+                // Filter by category (tipe)
+                if (category) {
+                    if (category === 'akademik' && !scholarship.tipe.toLowerCase().includes('academic')) matches = false;
+                    if (category === 'non-akademik' && !scholarship.tipe.toLowerCase().includes('non-academic')) matches = false;
+                    if (category === 'penuh' && !scholarship.tipe.toLowerCase().includes('fully')) matches = false;
+                    if (category === 'parsial' && !scholarship.tipe.toLowerCase().includes('partially')) matches = false;
+                }
+                
+                // Filter by deadline
+                if (deadline) {
+                    const daysUntilDeadline = Math.ceil((new Date(scholarship.deadline) - new Date()) / (1000 * 60 * 60 * 24));
+                    if (daysUntilDeadline > parseInt(deadline)) matches = false;
+                }
+                
+                // Filter by location (negara)
+                if (location && scholarship.negara !== location) {
+                    matches = false;
+                }
+                
+                // Filter by match percentage (if exists)
+                if (match && scholarship.match) {
+                    if (match === 'high' && scholarship.match < 80) matches = false;
+                    if (match === 'medium' && (scholarship.match < 50 || scholarship.match >= 80)) matches = false;
+                    if (match === 'low' && scholarship.match >= 50) matches = false;
+                }
+                
+                return matches;
+            });
+            
+            currentPage = 1;
+            renderScholarships();
+        }
+
+        function sortScholarships() {
+            const sortBy = document.getElementById('sortBy').value;
+            
+            filteredScholarships.sort((a, b) => {
+                switch(sortBy) {
+                    case 'match':
+                        return b.match - a.match;
+                    case 'deadline':
+                        return new Date(a.deadline) - new Date(b.deadline);
+                    case 'amount':
+                        const amountA = parseInt(a.amount.replace(/\D/g, ''));
+                        const amountB = parseInt(b.amount.replace(/\D/g, ''));
+                        return amountB - amountA;
+                    case 'name':
+                        return a.title.localeCompare(b.title);
+                    default:
+                        return 0;
+                }
+            });
+            
+            renderScholarships();
+        }
+
+        function renderScholarships() {
+            const container = document.getElementById('scholarshipsContainer');
+            const noResults = document.getElementById('noResults');
+            const resultsCount = document.getElementById('resultsCount');
+            
+            if (filteredScholarships.length === 0) {
+                container.innerHTML = '';
+                noResults.style.display = 'block';
+                resultsCount.textContent = 'Menampilkan 0 dari 0 beasiswa';
+                document.getElementById('pagination').innerHTML = '';
+                return;
+            }
+            
+            noResults.style.display = 'none';
+            
+            // Calculate pagination
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const currentScholarships = filteredScholarships.slice(startIndex, endIndex);
+            const totalPages = Math.ceil(filteredScholarships.length / itemsPerPage);
+            
+            // Update results count
+            resultsCount.textContent = `Menampilkan ${startIndex + 1}-${Math.min(endIndex, filteredScholarships.length)} dari ${filteredScholarships.length} beasiswa`;
+            
+            // Render scholarship cards
+            container.innerHTML = '';
+            currentScholarships.forEach(scholarship => {
+                const card = createScholarshipCard(scholarship);
+                container.appendChild(card);
+            });
+            
+            // Render pagination
+            renderPagination(totalPages);
+        }
+
+        function createScholarshipCard(scholarship) {
+            const daysUntilDeadline = Math.ceil((new Date(scholarship.deadline) - new Date()) / (1000 * 60 * 60 * 24));
+            const matchClass = scholarship.match >= 80 ? 'match-high' : 
+                              scholarship.match >= 50 ? 'match-medium' : 'match-low';
+            const matchText = scholarship.match >= 80 ? 'Cocok Tinggi' : 
+                             scholarship.match >= 50 ? 'Cocok Sedang' : 'Cocok Rendah';
+            
+            const div = document.createElement('div');
+            div.className = 'scholarship-card';
+            div.onclick = () => viewScholarshipDetail(scholarship.id);
+            div.style.cursor = 'pointer';
+            
+            div.innerHTML = `
+                <div class="card-header">
+                    <h3>${scholarship.title}</h3>
+                    <p class="card-institution">${scholarship.institution}</p>
+                </div>
+                <div class="card-body">
+                    <span class="match-badge ${matchClass}">${matchText} (${scholarship.match || 75}%)</span>
+                    <div class="scholarship-description-card">
+                        <p>${scholarship.deskripsi || scholarship.description || 'Deskripsi beasiswa tidak tersedia'}</p>
+                    </div>
+                    
+                    <div class="scholarship-details">
+                        <div class="detail-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Jenjang: ${getEducationLevelText(scholarship.educationLevel)}</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>Tipe: ${scholarship.category}</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Lokasi: ${getLocationText(scholarship.location)}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="deadline-badge">
+                        <i class="fas fa-clock"></i>
+                        ${daysUntilDeadline > 0 ? `Tutup dalam ${daysUntilDeadline} hari` : 'Pendaftaran ditutup'}
+                    </span>
+                    <button class="btn btn-primary" onclick="event.stopPropagation(); applyScholarship(${scholarship.id})">
+                        Lihat Detail
+                    </button>
+                </div>
+            `;
+            
+            return div;
+        }
+
+        function getEducationLevelText(level) {
+            const levels = {
+                'SMA': 'SMA/Sederajat',
+                'D3': 'D3',
+                'S1': 'S1/D4',
+                'S2': 'S2',
+                'S3': 'S3'
+            };
+            return levels[level] || level;
+        }
+
+        function getLocationText(location) {
+            const locations = {
+                'Indonesia': 'Indonesia',
+                'Malaysia': 'Malaysia',
+                'Singapura': 'Singapura',
+                'Jepang': 'Jepang',
+                'Amerika Serikat': 'Amerika Serikat',
+                'Australia': 'Australia'
+            };
+            return locations[location] || location;
+        }
+
+        function renderPagination(totalPages) {
+            const pagination = document.getElementById('pagination');
+            pagination.innerHTML = '';
+            
+            // Previous button
+            if (currentPage > 1) {
+                const prevButton = document.createElement('button');
+                prevButton.className = 'page-link';
+                prevButton.innerHTML = '<i class="fas fa-chevron-left"></i>';
+                prevButton.onclick = () => changePage(currentPage - 1);
+                pagination.appendChild(prevButton);
+            }
+            
+            // Page numbers
+            for (let i = 1; i <= totalPages; i++) {
+                const pageButton = document.createElement('button');
+                pageButton.className = `page-link ${i === currentPage ? 'active' : ''}`;
+                pageButton.textContent = i;
+                pageButton.onclick = () => changePage(i);
+                pagination.appendChild(pageButton);
+            }
+            
+            // Next button
+            if (currentPage < totalPages) {
+                const nextButton = document.createElement('button');
+                nextButton.className = 'page-link';
+                nextButton.innerHTML = '<i class="fas fa-chevron-right"></i>';
+                nextButton.onclick = () => changePage(currentPage + 1);
+                pagination.appendChild(nextButton);
+            }
+        }
+
+        function changePage(page) {
+            currentPage = page;
+            renderScholarships();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function viewScholarshipDetail(id) {
+            if (typeof AuthService !== 'undefined' && AuthService.isAuthenticated()) {
+                window.location.href = `scholarship-detail.html?id=${id}`;
+            } else {
+                alert('Silakan login terlebih dahulu untuk melihat detail beasiswa.');
+                window.location.href = 'login.html';
+            }
+        }
+
+        function applyScholarship(id) {
+            viewScholarshipDetail(id);
+        }
+    </script>
+</body>
+</html>

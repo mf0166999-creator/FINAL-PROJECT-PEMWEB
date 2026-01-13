@@ -1,0 +1,540 @@
+/* Dashboard Specific Styles */
+.user-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.user-info:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.user-name {
+    color: white;
+    font-weight: 500;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+/* Search icon in navbar beside user-info */
+.nav-search {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-left: 0.5rem;
+    background: rgba(255,255,255,0.06);
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.nav-search i { font-size: 1rem; }
+
+.nav-search:hover {
+    background: rgba(255,255,255,0.12);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 480px) {
+    .nav-search { width: 36px; height: 36px; margin-left: 0.25rem; }
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    min-width: 200px;
+    display: none;
+    z-index: 1000;
+}
+
+.user-menu:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 1rem;
+    color: #333;
+    text-decoration: none;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.3s ease;
+}
+
+.dropdown-menu a:hover {
+    background-color: #f5f5f5;
+}
+
+.dropdown-menu a i {
+    color: #73ABBC;
+    width: 20px;
+}
+
+.dropdown-menu .logout {
+    color: #e74c3c;
+}
+
+.dashboard-main {
+    padding: 2rem 0;
+    min-height: calc(100vh - 200px);
+}
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+
+.welcome-banner {
+    background: linear-gradient(135deg, #F5D68B 0%, #E2DDB7 100%);
+    border-radius: 15px;
+    padding: 2rem;
+    color: #333;
+    margin-bottom: 2rem;
+}
+
+.welcome-banner h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.user-highlight {
+    color: #73ABBC;
+    font-weight: 700;
+}
+
+.stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #73ABBC 0%, #77AFC0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.stat-info h3 {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #333;
+}
+
+.dashboard-section {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    color: #333;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.scholarships-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.scholarship-card {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: box-shadow 0.3s ease;
+}
+
+.scholarship-card:hover {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.scholarship-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.badge {
+        padding: 0.4rem 1rem;
+        border-radius: 25px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        color: #fff;
+        transition: all 0.2s ease;
+        border: 2px solid rgba(255,255,255,0.2);
+        backdrop-filter: blur(10px);
+    }
+
+    .badge:hover {
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    .match-high {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 50%, #17a2b8 100%);
+        color: #fff;
+        border: 2px solid rgba(40, 167, 69, 0.3);
+    }
+
+    .match-high::before {
+        content: "★";
+        font-size: 0.9rem;
+    }
+
+    .match-medium {
+        background: linear-gradient(135deg, #ffc107 0%, #fd7e14 50%, #e83e8c 100%);
+        color: #fff;
+        border: 2px solid rgba(255, 193, 7, 0.3);
+    }
+
+    .match-medium::before {
+        content: "●";
+        font-size: 0.9rem;
+    }
+
+    .match-low {
+        background: linear-gradient(135deg, #dc3545 0%, #c82333 50%, #bd2130 100%);
+        color: #fff;
+        border: 2px solid rgba(220, 53, 69, 0.3);
+    }
+
+    .match-low::before {
+        content: "▼";
+        font-size: 0.9rem;
+    }
+
+    .deadline {
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+.deadline.normal {
+    color: #666;
+}
+
+.deadline.warning {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+.deadline.urgent {
+    color: #fd7e14;
+    font-weight: 700;
+    animation: pulse 2s infinite;
+}
+
+.deadline.expired {
+    color: #6c757d;
+    font-weight: 600;
+    text-decoration: line-through;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.scholarship-card h3 {
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.institution {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.scholarship-details {
+    margin: 1rem 0;
+}
+
+.scholarship-details p {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #555;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.scholarship-details i {
+    color: #73ABBC;
+}
+
+.match-meter {
+    margin: 1.5rem 0;
+}
+
+.match-label {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.meter-bar {
+    height: 8px;
+    background-color: #eee;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.meter-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #73ABBC 0%, #77AFC0 100%);
+    border-radius: 4px;
+}
+
+.deadline-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.deadline-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    border-left: 4px solid #F5D68B;
+}
+
+.deadline-info h3 {
+    color: #333;
+    margin-bottom: 0.3rem;
+}
+
+.deadline-info p {
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.activity-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.activity-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+}
+
+.activity-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #73ABBC 0%, #77AFC0 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.activity-content {
+    flex: 1;
+}
+
+.activity-content p {
+    color: #333;
+    margin-bottom: 0.3rem;
+}
+
+.activity-time {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    /* sidebar removed */
+}
+
+@media (max-width: 768px) {
+    .stats-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .scholarships-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .deadline-item {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .welcome-banner {
+        margin-bottom: 1.5rem;
+    }
+    
+    .stats-cards {
+        margin-bottom: 1.5rem;
+    }
+    
+    .dashboard-section {
+        margin-bottom: 1.5rem;
+    }
+    
+    .welcome-banner h1 {
+        font-size: 2rem;
+    }
+}
+/* Responsive improvements: container limits, font/icon scaling */
+.dashboard-main .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.section-title {
+    font-size: 1.5rem;
+}
+
+@media (max-width: 1200px) {
+    .scholarships-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+}
+
+@media (max-width: 992px) {
+    .welcome-banner h1 { font-size: 2rem; }
+    .stat-icon { width: 50px; height: 50px; font-size: 1.2rem; }
+    .stat-number { font-size: 1.6rem; }
+    .dashboard-layout { gap: 1rem; }
+}
+
+@media (max-width: 768px) {
+    .welcome-banner h1 { font-size: 1.6rem; }
+    .section-title { font-size: 1.2rem; }
+    .stat-icon { width: 48px; height: 48px; }
+    .stats-cards { grid-template-columns: 1fr; }
+    .scholarships-grid { grid-template-columns: 1fr; }
+    .dashboard-main { padding: 1rem 0; }
+}
+
+@media (max-width: 480px) {
+    .welcome-banner {
+        margin-bottom: 1rem;
+    }
+    
+    .stats-cards {
+        margin-bottom: 1rem;
+    }
+    
+    .dashboard-section {
+        margin-bottom: 1rem;
+    }
+    
+    .welcome-banner h1 { font-size: 1.4rem; }
+    .stat-icon { width: 40px; height: 40px; }
+    .stat-number { font-size: 1.4rem; }
+    .user-name { display: none; }
+    .logo-text { display: none; }
+    .section-title { font-size: 1rem; }
+}
+/* Sidebar toggle removed: layout simplified */
+
+/* Center the layout grid and ensure main content is centered and responsive */
+.dashboard-layout {
+    justify-content: center;
+    justify-items: center;
+}
+
+.dashboard-content {
+    max-width: 1100px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* No deadlines message */
+.no-deadlines {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+    padding: 2rem;
+    background: #f9f9f9;
+    border-radius: 10px;
+    margin: 1rem 0;
+}

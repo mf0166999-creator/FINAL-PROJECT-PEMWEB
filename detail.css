@@ -1,0 +1,500 @@
+/* Scholarship Detail Page Styles */
+
+.detail-container {
+    background-color: #F5F5F5;
+    min-height: calc(100vh - 200px);
+}
+
+.detail-header {
+    background: linear-gradient(135deg, #73ABBC 0%, #77AFC0 100%);
+    color: white;
+    padding: 3rem 0;
+    text-align: center;
+}
+
+.detail-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    font-weight: bold;
+}
+
+.header-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-bookmarked {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn-bookmarked:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+.detail-info {
+    background: white;
+    padding: 3rem 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.info-item {
+    text-align: center;
+    padding: 1.5rem;
+    border-radius: 10px;
+    background: #F9F9F9;
+}
+
+.info-label {
+    display: block;
+    font-weight: bold;
+    color: #73ABBC;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.info-value {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.detail-content {
+    padding: 4rem 0;
+}
+
+.content-section {
+    margin-bottom: 3rem;
+}
+
+.content-section h2 {
+    font-size: 2rem;
+    color: #73ABBC;
+    margin-bottom: 2rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.scholarship-description {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.scholarship-description p {
+    background: white;
+    padding: 2rem 3rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #333;
+    margin: 0;
+    text-align: center;
+    max-width: 800px;
+    width: 100%;
+}
+
+.funding-types {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.funding-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    border-radius: 25px;
+    font-weight: 600;
+    color: white;
+}
+
+.fully-funded {
+    background: linear-gradient(135deg, #73ABBC, #77AFC0);
+}
+
+.benefits-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    color: #333;
+}
+
+.benefit-item i {
+    color: #73ABBC;
+    font-size: 1.2rem;
+}
+
+.requirements {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.requirement-category {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.requirement-category h3 {
+    color: #73ABBC;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.requirement-category ul {
+    list-style: none;
+    padding: 0;
+}
+
+.requirement-category li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #F0F0F0;
+    color: #555;
+}
+
+.requirement-category li:last-child {
+    border-bottom: none;
+}
+
+.additional-info {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    color: #555;
+    line-height: 1.6;
+}
+
+.additional-info ol {
+    margin-top: 1rem;
+    padding-left: 1.5rem;
+}
+
+.additional-info li {
+    margin-bottom: 0.5rem;
+}
+
+.action-section {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .detail-header {
+        padding: 2rem 0;
+    }
+
+    .detail-header h1 {
+        font-size: 1.8rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .header-actions {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 250px;
+    }
+
+    .detail-info {
+        padding: 2rem 0;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+
+    .info-item {
+        padding: 1rem;
+    }
+
+    .detail-content {
+        padding: 2.5rem 0;
+    }
+
+    .content-section {
+        margin-bottom: 2rem;
+    }
+
+    .content-section h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .funding-types {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    .funding-item {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.85rem;
+        justify-content: center;
+    }
+
+    .benefits-list {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .benefit-item {
+        padding: 1rem;
+    }
+
+    .benefit-item h4 {
+        font-size: 1.1rem;
+    }
+
+    .benefit-item p {
+        font-size: 0.9rem;
+    }
+
+    .requirements {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .requirement-category {
+        padding: 1rem;
+    }
+
+    .requirement-category h4 {
+        font-size: 1.1rem;
+    }
+
+    .requirement-category li {
+        font-size: 0.9rem;
+    }
+
+    .additional-info {
+        padding: 1.5rem;
+        margin: 0 1rem;
+    }
+
+    .additional-info h3 {
+        font-size: 1.2rem;
+    }
+
+    .additional-info p {
+        font-size: 0.9rem;
+    }
+
+    .action-section {
+        margin-top: 2rem;
+        padding: 0 1rem;
+    }
+
+    .action-section .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 576px) {
+    .detail-header {
+        padding: 1.5rem 0;
+    }
+
+    .detail-header h1 {
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+    }
+
+    .header-actions {
+        gap: 0.5rem;
+    }
+
+    .btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .detail-info {
+        padding: 1.5rem 0;
+    }
+
+    .info-grid {
+        gap: 1rem;
+    }
+
+    .info-item {
+        padding: 0.8rem;
+    }
+
+    .info-label {
+        font-size: 0.85rem;
+    }
+
+    .info-value {
+        font-size: 0.9rem;
+    }
+
+    .detail-content {
+        padding: 2rem 0;
+    }
+
+    .content-section {
+        margin-bottom: 1.5rem;
+    }
+
+    .content-section h2 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+    }
+
+    .funding-types {
+        gap: 0.5rem;
+    }
+
+    .funding-item {
+        padding: 0.6rem 1rem;
+        font-size: 0.8rem;
+    }
+
+    .benefits-list {
+        gap: 0.8rem;
+    }
+
+    .benefit-item {
+        padding: 0.8rem;
+    }
+
+    .benefit-item h4 {
+        font-size: 1rem;
+    }
+
+    .benefit-item p {
+        font-size: 0.85rem;
+    }
+
+    .requirements {
+        gap: 0.8rem;
+    }
+
+    .requirement-category {
+        padding: 0.8rem;
+    }
+
+    .requirement-category h4 {
+        font-size: 1rem;
+    }
+
+    .requirement-category li {
+        font-size: 0.85rem;
+    }
+
+    .additional-info {
+        padding: 1.2rem;
+        margin: 0 0.5rem;
+    }
+
+    .additional-info h3 {
+        font-size: 1.1rem;
+    }
+
+    .additional-info p {
+        font-size: 0.85rem;
+    }
+
+    .additional-info ol {
+        padding-left: 1.2rem;
+    }
+
+    .additional-info li {
+        margin-bottom: 0.4rem;
+        font-size: 0.85rem;
+    }
+
+    .action-section {
+        margin-top: 1.5rem;
+        padding: 0 0.5rem;
+    }
+
+    .action-section .btn {
+        max-width: 250px;
+    }
+}
+
+/* Notification Styles */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: white;
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    border-left: 4px solid;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification-success {
+    border-left-color: #28a745;
+    color: #155724;
+}
+
+.notification-success i {
+    color: #28a745;
+}
+
+.notification-error {
+    border-left-color: #dc3545;
+    color: #721c24;
+}
+
+.notification-error i {
+    color: #dc3545;
+}

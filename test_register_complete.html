@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Complete Register Test - PINTAR-BEASISWA</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+        .test-section { background: white; border-radius: 20px; padding: 3rem; margin: 20px 0; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .step-navigation { display: flex; justify-content: space-between; margin-top: 2rem; gap: 1rem; }
+        .step-navigation .btn { flex: 1; max-width: 200px; min-width: 120px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+        .step-navigation .btn i { flex-shrink: 0; }
+        .btn { display: inline-block; padding: 0.8rem 2rem; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; border: none; cursor: pointer; font-size: 1rem; }
+        .btn-primary { background-color: #73ABBC; color: white; }
+        .btn-secondary { background-color: #E2DDB7; color: #333; }
+        @media (max-width: 768px) { .step-navigation { flex-direction: column; gap: 0.5rem; } .step-navigation .btn { width: 100%; max-width: none; } }
+        .test-info { background: #e8f5e8; padding: 15px; border-radius: 10px; margin: 10px 0; border-left: 4px solid #73ABBC; }
+    </style>
+</head>
+<body>
+    <h1>Complete Register Button Test</h1>
+
+    <div class="test-info">
+        <strong>Test Results:</strong>
+        <ul>
+            <li>✅ Buttons should fit within container</li>
+            <li>✅ Text should not overflow</li>
+            <li>✅ Icons should display properly</li>
+            <li>✅ Mobile responsive (resize window)</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>Step 1 Navigation</h2>
+        <div class="step-navigation">
+            <button type="button" class="btn btn-secondary" disabled>Sebelumnya</button>
+            <button type="button" class="btn btn-primary">Berikutnya</button>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Step 2 Navigation</h2>
+        <div class="step-navigation">
+            <button type="button" class="btn btn-secondary">Sebelumnya</button>
+            <button type="button" class="btn btn-primary">Berikutnya</button>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Step 3 Navigation (Submit)</h2>
+        <div class="step-navigation">
+            <button type="button" class="btn btn-secondary">Sebelumnya</button>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-user-plus"></i> Daftar Sekarang
+            </button>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Edge Case: Very Long Button Text</h2>
+        <div class="step-navigation">
+            <button type="button" class="btn btn-secondary">Tombol Sebelumnya Yang Sangat Panjang</button>
+            <button type="button" class="btn btn-primary">Tombol Berikutnya Yang Juga Sangat Panjang</button>
+        </div>
+    </div>
+</body>
+</html>

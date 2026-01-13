@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verify Data - PINTAR-BEASISWA</title>
+</head>
+<body>
+    <h1>Memverifikasi Data Beasiswa...</h1>
+    <div id="result"></div>
+    <script>
+        // Clear and reload data
+        localStorage.removeItem('beasiswaData');
+
+        // Simulate the data initialization from main.js
+        const beasiswa = [
+            { id: 1, judul: "Beasiswa KIP Kuliah" },
+            { id: 2, judul: "Beasiswa Bank Indonesia" },
+            { id: 3, judul: "Beasiswa LPDP" },
+            { id: 4, judul: "Beasiswa Sinarmas - ITSB Indonesia" },
+            { id: 5, judul: "Beasiswa Sarjana & Relawan Zakat - Rumah ZIS UGM (Angkatan 36)" },
+            { id: 6, judul: "MPIA Summer Internship 2026" },
+            { id: 7, judul: "Beasiswa NUS Science & Technology" },
+            { id: 8, judul: "Beasiswa Fellowship Dokter Spesialis" },
+            { id: 9, judul: "CTARSA Youth Greenovation 2026" },
+            { id: 10, judul: "Beasiswa Atlet Berprestasi Kota Tangerang" },
+            { id: 11, judul: "Beasiswa SMA Pradita Dirgantara 2026" },
+            { id: 12, judul: "Beasiswa Garuda" },
+            { id: 13, judul: "Beasiswa U-Go Scholarship Program" },
+            { id: 14, judul: "Beasiswa Pendampingan S1 STEM" },
+            { id: 15, judul: "Beasiswa BCA PPTI Batch 2 Tahun Ajaran 2026" }
+        ];
+
+        localStorage.setItem('beasiswaData', JSON.stringify(beasiswa));
+
+        // Verify data
+        const stored = localStorage.getItem('beasiswaData');
+        const parsed = JSON.parse(stored);
+
+        document.getElementById('result').innerHTML = `
+            <p>Jumlah beasiswa: ${parsed.length}</p>
+            <p>Beasiswa terakhir: ${parsed[parsed.length-1].judul}</p>
+            <p>ID beasiswa terakhir: ${parsed[parsed.length-1].id}</p>
+            <p><a href="search.html">Buka Halaman Search</a></p>
+            <p><a href="dashboard.html">Buka Halaman Dashboard</a></p>
+        `;
+
+        console.log('Data verified:', parsed);
+    </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear Cache - PINTAR-BEASISWA</title>
+</head>
+<body>
+    <h1>Membersihkan Cache...</h1>
+    <script>
+        // Clear localStorage
+        localStorage.removeItem('beasiswaData');
+        console.log('Cache cleared');
+
+        // Redirect to search page
+        setTimeout(() => {
+            window.location.href = 'search.html';
+        }, 1000);
+    </script>
+</body>
+</html>

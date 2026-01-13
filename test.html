@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Data</title>
+</head>
+<body>
+    <h1>Testing beasiswaData</h1>
+    <div id="output"></div>
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const output = document.getElementById('output');
+            try {
+                const data = window.getBeasiswaData ? window.getBeasiswaData() : [];
+                output.innerHTML = `<p>Data length: ${data.length}</p>`;
+                if (data.length > 0) {
+                    output.innerHTML += `<p>First item: ${JSON.stringify(data[0], null, 2)}</p>`;
+                } else {
+                    output.innerHTML += `<p>No data found</p>`;
+                }
+            } catch (e) {
+                output.innerHTML = `<p>Error: ${e.message}</p>`;
+            }
+        });
+    </script>
+</body>
+</html>
